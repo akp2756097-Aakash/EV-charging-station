@@ -1,0 +1,64 @@
+
+EVC Ward – Viva Notes (Short)
+
+1. What is EVC Ward?
+EVC Ward is a smart EV charging management system. It helps users find nearby EV charging stations, book charging slots, and track appointments. For admins, it provides a dashboard to manage stations, bookings and live availability.
+
+2. Problem Statement
+EV users often struggle with:
+• Finding nearby charging stations
+• Uncertain waiting time at stations
+• No prior booking option
+Our project solves this by combining maps, booking and admin control into one web app.
+
+3. Technology Stack
+• Frontend: HTML, CSS, JavaScript, Leaflet.js (map)
+• Backend: Spring Boot (REST APIs)
+• Database: MySQL (evc_ward schema)
+• Tools: Maven, VS Code / IntelliJ
+
+4. Main Modules
+• User Module – register, login, book appointment, view bookings
+• Station Module – add/update/delete charging stations, track status
+• Booking Module – submit appointment form, store in database
+• Admin Module – view all bookings, update status (PENDING/CONFIRMED/CANCELLED)
+• Map Module – view nearby stations on map and book directly
+
+5. Flow of the System
+• User opens the website home page.
+• Clicks on “Nearby Stations” to open map.
+• Selects a station → clicks “Book Slot”.
+• Fills appointment form and submits.
+• Booking is stored in MySQL through Spring Boot API.
+• Admin logs into Dashboard, sees all bookings and can change status.
+• User can log in and see their bookings list (future extension).
+
+6. Database Design (Simple)
+• users: id, name, email, password, role
+• stations: id, name, location, capacity, status
+• appointments: id, name, phone, email, vehicle, date, time, location, notes, status
+
+7. Why Spring Boot?
+• Easy REST API creation
+• Integration with MySQL via Spring Data JPA
+• Ready-made project structure and dependency management
+
+8. Security (simplified)
+• Basic login using email + password
+• Roles like ADMIN / USER stored in DB
+• In SecurityConfig, we allowed /api/** for demo to reduce complexity
+
+9. Unique Features
+• Map based station discovery using Leaflet + OpenStreetMap
+• Appointment booking with status control
+• Black + neon green themed UI suitable for EV brand
+• Modular architecture (separate controller, service, repository layers)
+
+10. Future Scope
+• Live charger telemetry (charging speed, energy used)
+• Real online payment integration
+• Mobile app using the same backend APIs
+• Smart recommendation of best time to charge based on load
+
+Short two-line project summary:
+“EVC Ward is an EV charging platform that lets users discover nearby stations on a map and book charging slots online. Admins can monitor stations and control appointments from a unified dashboard.”

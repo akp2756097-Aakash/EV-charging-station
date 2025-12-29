@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EVC Ward - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="main.js"></script>
+
+
+<script>
+    (function(){
+        emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+    async function loadStations() {
+    const response = await fetch(`${API_BASE_URL}/stations`);
+    const data = await response.json();
+
+    const container = document.getElementById("station-list");
+    container.innerHTML = "";
+
+    data.forEach(station => {
+        container.innerHTML += `
+            <div class="station-card">
+                <h3>${station.name}</h3>
+                <p>📍 ${station.location}</p>
+                <p>⚡ Capacity: ${station.capacity}</p>
+                <p>Status: ${station.status}</p>
+            </div>
+        `;
+    });
+}
+
+loadStations();
+
+</script>
+
+</head>
+<body class="dash-bg">
+
+<header class="app-header">
+    <div class="app-title">
+        <span class="icon">⚡</span>
+        <span>EVC Ward Dashboard</span>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+        <span id="userName" style="font-size:13px; color:#cfd9dc;"></span>
+        <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<main class="main-layout">
+
+    <!-- Top Stats -->
+    <section class="card">
+        <div class="card-title">Network Overview</div>
+        <div class="station-grid">
+            <div class="station-card">
+                <h4>Total Stations</h4>
+                <p class="station-meta" id="statTotal">0</p>
+            </div>
+            <div class="station-card">
+                <h4>Active</h4>
+                <p class="station-meta" id="statActive">0</p>
+            </div>
+            <div class="station-card">
+                <h4>Offline / Maintenance</h4>
+                <p class="station-meta" id="statDown">0</p>
+            </div>
+        </div>
+    </section>
+    <section class="card" id="appointmentsSection">
+    <div class="card-title">Appointments</div>
+    <p style="font-size:12px; color:#a5b7bb;">Charging booking requests from users.</p>
+
+    <div id="appointmentsContainer" class="station-grid"></div>
+    <p id="appointmentsEmpty" class="empty-text" style="display:none;">No Appointments Found</p>
+</section>
+<div id="station-list"></div>
+
+
+
+    <section class="card" id="appointmentsSection">
+    <div class="card-title">Appointments</div>
+    <p style="font-size:12px; color:#a5b7bb; margin-bottom:8px;">
+        All online charging appointment requests.
+    </p>
+
+    <div id="appointmentsContainer" class="station-grid"></div>
+    <p id="appointmentsEmpty" class="empty-text" style="display:none;">
+        No appointments yet.
+    </p>
+</section>
+
+    <!-- Add Station -->
+    <section class="card">
+        <div class="card-title">
+            <span>➕ Add Charging Station</span>
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>Station Name</label>
+                <input type="text" id="stName" placeholder="e.g. Indira Nagar Charging Hub">
+            </div>
+            <div class="field">
+                <label>Location</label>
+                <input type="text" id="stLocation" placeholder="City / Area">
+            </div>
+            <div class="field">
+                <label>Capacity (No. of ports)</label>
+                <input type="number" id="stCapacity" placeholder="e.g. 6">
+            </div>
+            <div class="field">
+                <label>Status</label>
+                <select id="stStatus">
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="MAINTENANCE">MAINTENANCE</option>
+                    <option value="OFFLINE">OFFLINE</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button class="btn btn-secondary" onclick="clearForm()">Reset</button>
+            <button class="btn btn-primary" onclick="saveStation()">Save Station</button>
+        </div>
+    </section>
+
+    <!-- Filters + Station List -->
+    <section>
+        <div class="section-header">
+            <h3>Charging Stations</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="text" id="searchInput" placeholder="Search by name/location" oninput="applyFilters()">
+                <select id="statusFilter" onchange="applyFilters()">
+                    <option value="ALL">All Status</option>
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="MAINTENANCE">MAINTENANCE</option>
+                    <option value="OFFLINE">OFFLINE</option>
+                </select>
+                <button class="btn btn-secondary" onclick="loadStations()">Refresh</button>
+            </div>
+        </div>
+
+        <div id="stationContainer" class="station-grid"></div>
+        <p id="emptyMsg" class="empty-text" style="display:none;">No stations found. Add a new one to get started.</p>
+    </section>
+
+</main>
+
+<script>
+// using global API_BASE from main.js
+const API_BASE = window.API_BASE || "http://localhost:8080/api";
+let allStations = [];
+
+/* Auth Guard + Username */
+(function checkLogin() {
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+        window.location.href = "login.html";
+        return;
+    }
+    const user = JSON.parse(userStr);
+    document.getElementById("userName").textContent = "Logged in as: " + (user.name || user.email);
+})();
+
+function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+/* Form Helpers */
+function clearForm() {
+    document.getElementById("stName").value = "";
+    document.getElementById("stLocation").value = "";
+    document.getElementById("stCapacity").value = "";
+    document.getElementById("stStatus").value = "ACTIVE";
+}
+
+/* Save Station (Create) */
+async function saveStation() {
+    const name = document.getElementById("stName").value.trim();
+    const location = document.getElementById("stLocation").value.trim();
+    const capacity = document.getElementById("stCapacity").value;
+    const status = document.getElementById("stStatus").value;
+
+    if (!name || !location || !capacity) {
+        alert("Please fill all station fields.");
+        return;
+    }
+
+    const payload = { name, location, capacity: parseInt(capacity), status };
+
+    try {
+        const res = await fetch(`${API_BASE}/stations`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+            clearForm();
+            await loadStations();
+                
+
+        } else {
+            alert("Failed to save station.");
+        }
+    } catch (e) {
+        console.error(e);
+        alert("Server error while saving station.");
+    }
+}
+
+/* Load Stations */
+async function loadStations() {
+    try {
+        const res = await fetch(`${API_BASE}/stations`);
+        allStations = await res.json();
+        updateStats();
+        applyFilters();
+    } catch (e) {
+        console.error(e);
+        alert("Error loading stations.");
+    }
+}
+
+/* Top Stats */
+function updateStats() {
+    const total = allStations.length;
+    const active = allStations.filter(s => s.status === "ACTIVE").length;
+    const down = total - active;
+
+    document.getElementById("statTotal").textContent = total;
+    document.getElementById("statActive").textContent = active;
+    document.getElementById("statDown").textContent = down;
+}
+
+/* Filters */
+function applyFilters() {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const status = document.getElementById("statusFilter").value;
+
+    let filtered = allStations;
+
+    if (search) {
+        filtered = filtered.filter(s =>
+            (s.name && s.name.toLowerCase().includes(search)) ||
+            (s.location && s.location.toLowerCase().includes(search))
+        );
+    }
+
+    if (status !== "ALL") {
+        filtered = filtered.filter(s => s.status === status);
+    }
+
+    renderStations(filtered);
+}
+
+/* Render Cards */
+function renderStations(list) {
+    const container = document.getElementById("stationContainer");
+    const emptyMsg = document.getElementById("emptyMsg");
+    container.innerHTML = "";
+
+    if (!list || list.length === 0) {
+        emptyMsg.style.display = "block";
+        return;
+    }
+    emptyMsg.style.display = "none";
+
+    list.forEach(station => {
+        container.appendChild(renderStationCard(station));
+    });
+}
+
+function renderStationCard(station) {
+    const card = document.createElement("div");
+    card.className = "station-card";
+
+    const statusClass = station.status === "ACTIVE" ? "status-active"
+                     : station.status === "OFFLINE" ? "status-offline"
+                     : "status-active";
+
+    card.innerHTML = `
+        <h4>${station.name}</h4>
+        <div class="station-meta">📍 ${station.location}</div>
+        <div class="station-meta">🔌 Capacity: ${station.capacity}</div>
+        <div class="station-meta">
+            Status:
+            <span class="status-badge ${statusClass}">${station.status}</span>
+        </div>
+        <div class="card-actions">
+            <button class="btn btn-secondary"
+                onclick="editStation(${station.id}, '${escapeQuotes(station.name)}', '${escapeQuotes(station.location)}', ${station.capacity}, '${station.status}')">
+                Edit
+            </button>
+            <button class="btn btn-danger" onclick="deleteStation(${station.id})">Delete</button>
+        </div>
+    `;
+    return card;
+}
+
+function escapeQuotes(str) {
+    return String(str || "").replace(/'/g, "\\'");
+}
+
+/* Edit Station */
+async function editStation(id, name, location, capacity, status) {
+    const newName = prompt("Update Station Name:", name);
+    if (newName === null) return;
+
+    const newLocation = prompt("Update Location:", location);
+    if (newLocation === null) return;
+
+    const newCapacityStr = prompt("Update Capacity:", capacity);
+    if (newCapacityStr === null) return;
+    const newCapacity = parseInt(newCapacityStr);
+
+    const newStatus = prompt("Update Status (ACTIVE / OFFLINE / MAINTENANCE):", status);
+    if (newStatus === null) return;
+
+    const payload = {
+        name: newName.trim(),
+        location: newLocation.trim(),
+        capacity: newCapacity,
+        status: newStatus.trim().toUpperCase()
+    };
+
+    try {
+        const res = await fetch(`${API_BASE}/stations/${id}`, {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+            await loadStations();
+        } else {
+            alert("Failed to update station.");
+        }
+    } catch (e) {
+        console.error(e);
+        alert("Server error while updating station.");
+    }
+}
+
+/* Delete Station */
+async function deleteStation(id) {
+    if (!confirm("Are you sure you want to delete this station?")) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/stations/${id}`, {
+            method: "DELETE"
+        });
+
+        if (res.ok) {
+            await loadStations();
+        } else {
+            alert("Failed to delete station.");
+        }
+    } catch (e) {
+        console.error(e);
+        alert("Server error while deleting station.");
+    }
+}
+
+/* Initial load */
+loadStations();
+loadStations();
+let allAppointments = [];
+
+async function loadAppointments() {
+    try {
+        const res = await fetch(`${API_BASE}/appointments`);
+        allAppointments = await res.json();
+        renderAppointments(allAppointments);
+    } catch (e) {
+        alert("Failed to load appointments");
+    }
+}
+
+function renderAppointments(list) {
+    const container = document.getElementById("appointmentsContainer");
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        document.getElementById("appointmentsEmpty").style.display = "block";
+        return;
+    }
+
+    document.getElementById("appointmentsEmpty").style.display = "none";
+
+    list.forEach(ap => {
+        container.innerHTML += `
+        <div class="station-card">
+            <h4>${ap.name} - ${ap.vehicle}</h4>
+            <p>📞 ${ap.phone}</p>
+            <p>📧 ${ap.email}</p>
+            <p>📅 ${ap.date} at ${ap.time}</p>
+            <p>📍 ${ap.location}</p>
+            <p>Status: ${ap.status}</p>
+        </div>`;
+    });
+}
+
+</script>
+
+</body>
+</html>

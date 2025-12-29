@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EVC Ward - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="main.js"></script>
+
+
+<script>
+    (function(){
+        emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+    async function loginUser(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch(`${API_BASE_URL}/users/login`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ email, password })
+    });
+
+    if (response.ok) {
+        const user = await response.json();
+        localStorage.setItem("user", JSON.stringify(user));
+        window.location.href = "dashboard.html";
+    } else {
+        alert("Invalid Email or Password");
+    }
+}
+
+</script>
+
+</head>
+<body class="auth-bg">
+
+<div class="auth-card">
+    <h2 class="auth-title">Welcome back ⚡</h2>
+    <p class="auth-subtitle">Login to manage EV charging stations.</p>
+
+    <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+    </div>
+
+    <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Your password">
+    </div>
+
+    <button class="btn btn-primary" style="width:100%;" onclick="loginUser()">Login</button>
+    <div id="loginError" class="error-msg">Invalid credentials.</div>
+
+    <div class="auth-footer">
+        New here?
+        <a href="register.html">Create an account</a><br>
+        <a href="index.html">← Back to Home</a>
+    </div>
+</div>
+
+<script>
+async function loginUser() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const errorBox = document.getElementById("loginError");
+
+    if (!email || !password) {
+        errorBox.textContent = "Please enter email and password.";
+        errorBox.style.display = "block";
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:8085/api/users/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ email, password })
+        });
+
+        if (res.status === 200) {
+            const user = await res.json();
+            localStorage.setItem("user", JSON.stringify(user));
+            errorBox.style.display = "none";
+            window.location.href = "dashboard.html";
+        } else {
+            errorBox.textContent = "Invalid email or password.";
+            errorBox.style.display = "block";
+        }
+    } catch (e) {
+        errorBox.textContent = "Server error. Please try again.";
+        errorBox.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

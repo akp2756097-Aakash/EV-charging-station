@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EVC Ward – Smart EV Charging Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="main.js"></script>
+
+
+<script>
+    (function(){
+        emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+</script>
+
+</head>
+<body>
+
+<!--  NAVBAR  -->
+<header class="nav">
+    <div class="nav-left">
+        <div class="logo-circle">⚡</div>
+        <div class="logo-text">
+            <span class="logo-main">EVC Ward</span>
+            <span class="logo-sub">Smart EV Charging</span>
+        </div>
+    </div>
+    <nav class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#features">Features</a>
+        <a href="#network">Network</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#media">Media</a>
+        <a href="map.html">Nearby Stations</a>
+        <a href="#appointment">Appointment</a>
+        <a href="#contact">Contact</a>
+    </nav></header>
+
+<!--  1. HERO SECTION  -->
+<section id="hero" class="hero">
+    <div class="hero-left">
+        <span class="hero-pill">Next-Gen EV Charging Experience</span>
+        <h1>Charge smarter, drive cleaner.</h1>
+        <p>
+            EVC Ward helps drivers discover, book and manage EV charging stations 
+            with a seamless, app-like experience – backed by real-time data and analytics.
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn btn-primary" onclick="scrollToSection('appointment')">
+                Book Charging Appointment
+            </button>
+            <button class="btn btn-ghost" onclick="scrollToSection('media')">
+                Watch EV Experience
+            </button>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <span class="stat-number" data-target="120">0</span>
+                <span class="stat-label">Stations</span>
+            </div>
+            <div>
+                <span class="stat-number" data-target="25">0</span>
+                <span class="stat-label">Cities</span>
+            </div>
+            <div>
+                <span class="stat-number" data-target="99.2">0</span>
+                <span class="stat-label">Uptime %</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="phone-frame">
+            <div class="phone-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="phone-screen">
+                <img 
+                    src="https://images.pexels.com/photos/3846207/pexels-photo-3846207.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="EV charging station app preview">
+                <div class="phone-overlay">
+                    <span class="badge">Nearby Station</span>
+                    <h3>Indira Nagar Fast Charger</h3>
+                    <p>4/6 ports available · 50kW DC · Open 24x7</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--  2. KEY FEATURES  -->
+<section id="features" class="section">
+    <div class="section-header">
+        <h2>Powerful features for EV charging</h2>
+        <p>Designed for drivers, operators and city planners.</p>
+    </div>
+
+    <div class="grid-3">
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Smart Station Discovery</h3>
+            <p>Search nearby stations with real-time availability, pricing and power output.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📲</div>
+            <h3>Online Booking & Payment</h3>
+            <p>Reserve your slot, pay securely and arrive with confidence – no more waiting lines.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Live Monitoring & Analytics</h3>
+            <p>Track energy usage, uptime and performance across your entire charging network.</p>
+        </div>
+    </div>
+</section>
+
+<!--  3. HOW IT WORKS  -->
+<section id="how" class="section how">
+    <div class="section-header">
+        <h2>How EVC Ward works</h2>
+        <p>Three simple steps to a smarter charge.</p>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Find a station</h3>
+            <p>Search stations by location, connector type, power and live availability.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Book your slot</h3>
+            <p>Select time, confirm your vehicle, and secure your charging appointment online.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Charge & drive</h3>
+            <p>Arrive at the station, plug in and track your charging progress in real time.</p>
+        </div>
+    </div>
+</section>
+
+<!--  4. NETWORK / STATS STRIP  -->
+<section id="network" class="network-strip">
+    <div class="network-item">
+        <span class="network-number">120+</span>
+        <span class="network-label">Public & private chargers</span>
+    </div>
+    <div class="network-item">
+        <span class="network-number">25+</span>
+        <span class="network-label">Cities covered</span>
+    </div>
+    <div class="network-item">
+        <span class="network-number">1M+</span>
+        <span class="network-label">Green km driven</span>
+    </div>
+</section>
+
+<!--  5. SOLUTIONS SECTION (with your name as manufacturer)  -->
+<section id="solutions" class="section">
+    <div class="section-header">
+        <h2>EV solutions for every segment</h2>
+        <p>Flexible charging infrastructure for homes, businesses and fleets.</p>
+    </div>
+
+    <div class="grid-3">
+        <div class="solution-card">
+            <h3>Residential Charging</h3>
+            <p>Dedicated chargers for apartments and gated communities with smart access.</p>
+        </div>
+        <div class="solution-card">
+            <h3>Commercial & Retail</h3>
+            <p>Destination charging for malls, offices and parking hubs with revenue sharing.</p>
+        </div>
+        <div class="solution-card">
+            <h3>Fleet & Logistics</h3>
+            <p>High-capacity hubs customized for fleet operators and logistics partners.</p>
+        </div>
+    </div>
+
+    <div class="manufacturer-card">
+        <h3>Manufacturer / Solution Provider</h3>
+        <p>
+            Designed & implemented by 
+            <strong>Aakash Pandey</strong> – EV charging infrastructure enthusiast and solution provider.
+        </p>
+        <p>
+            Custom EV station design, deployment and software integration available on request.
+        </p>
+    </div>
+</section>
+
+<!--  6. MEDIA SECTION (Photos + Video)  -->
+<section id="media" class="section">
+    <div class="section-header">
+        <h2>EV experience in motion</h2>
+        <p>Real electric vehicles, real charging stations.</p>
+    </div>
+
+    <div class="media-grid">
+        <!-- Photos -->
+        <div class="photo-grid">
+            <img src="https://images.pexels.com/photos/11084422/pexels-photo-11084422.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Modern EV charging station">
+            <img src="https://images.pexels.com/photos/13034225/pexels-photo-13034225.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Electric car charging at night">
+            <img src="https://images.pexels.com/photos/1005058/pexels-photo-1005058.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Futuristic electric car">
+            <img src="https://images.pexels.com/photos/11084421/pexels-photo-11084421.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="EV charging station with solar panels">
+            
+      
+            <img src="https://btcpower.com/wp-content/uploads/2023/04/parkingoftehfuture.jpg" 
+            alt="EV Charging in Future Parking">
+            <img src="https://cdn.prod.website-files.com/64ef69890f8c25d119ae1fb4/6745fca6fd1775d4ce62358e_EV%20Charging%20for%20Parking.jpg"
+            alt="EV Charging in Parking Lot">
+            <img src="https://evcables.com/cdn/shop/articles/photo-1593941707874-ef25b8b4a92b_800.webp?v=1689935958&width=2048" 
+            alt="EV Charging Station Setup">
+            <img src="https://evreporter.com/wp-content/uploads/2019/09/Kona-Image-2.jpg" 
+            alt="Kona EV Charging">
+            
+        </div>
+
+                         
+        </div>
+
+    
+</div>
+
+</section>
+
+<!--  7. ONLINE CHARGING APPOINTMENT SECTION  -->
+<section id="appointment" class="section appointment">
+    <div class="section-header">
+        <h2>Book your online charging appointment</h2>
+        <p>Reserve a slot at your preferred station and time.</p>
+    </div>
+
+    <form class="appointment-form" onsubmit="submitAppointment(event)">
+        <div class="form-row">
+            <div class="field">
+                <label>Your Name</label>
+                <input type="text" id="appName" placeholder="Full name">
+            </div>
+            <div class="field">
+                <label>Mobile number</label>
+                <input type="tel" id="appPhone" placeholder="Your phone number">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="appEmail" placeholder="Your email address">
+            </div>
+            <div class="field">
+                <label>Vehicle &amp; connector</label>
+                <input type="text" id="appVehicle" placeholder="e.g. Nexon EV – CCS2">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="field">
+                <label>Preferred date</label>
+                <input type="date" id="appDate">
+            </div>
+            <div class="field">
+                <label>Preferred time</label>
+                <input type="time" id="appTime">
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Preferred location / station</label>
+            <input type="text" id="appLocation" placeholder="City / Area / Specific station (optional)">
+        </div>
+
+        <div class="field">
+            <label>Additional notes (optional)</label>
+            <input type="text" id="appNotes" placeholder="Anything we should know?">
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Submit Appointment Request
+        </button>
+
+        <p id="appStatus" class="app-status"></p>
+    </form>
+</section>
+
+<!--  CONTACT / FOOTER  -->
+<section id="contact" class="section contact">
+    <div class="section-header">
+        <h2>Contact & support</h2>
+        <p>Reach out for EV charging solutions, station setup and support.</p>
+    </div>
+
+    <div class="contact-grid">
+        <div>
+            <h3>Primary contact</h3>
+            <p><strong>Name:</strong> Aakash Pandey</p>
+            <p><strong>Phone:</strong> <a href="tel:+916391929317">+91 63919 29317</a></p>
+           <p><strong>Email:</strong> 
+  <a href="mailto:support.evcward@gmail.com">support.evcward@gmail.com</a>
+</p>
+
+        </div>
+        <div>
+            <h3>Service scope</h3>
+            <p>EV charging station design, deployment, software integration and maintenance support.</p>
+            <p>For custom requirements, book an appointment or send an email with your project details.</p>
+        </div>
+    </div>
+        <!-- Video block (You can replace src with your own YouTube link) -->
+       <div class="video-wrapper">
+    <div class="video-label">EV Charging Demo</div>
+    <div class="video-frame">
+        <iframe 
+            src="https://www.youtube.com/embed/yMAqNmkyfdg?autoplay=1&mute=1&playsinline=1"
+            title="EV Charging Demo"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="autoplay"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <div class="video-caption">
+        Smart EV charging walkthrough and demonstration.
+    </div>
+
+    <footer class="footer">
+        <span>© <span id="year"></span> EVC Ward · All rights reserved.</span>
+    </footer>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

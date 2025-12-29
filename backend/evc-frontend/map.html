@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EVC Ward - Nearby Stations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body class="body-dark">
+<header class="navbar">
+    <div class="logo">EVC Ward <span class="logo-tagline">Charge Smart. Drive Electric.</span></div>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="map.html" class="active">Nearby Stations</a>
+        <a href="login.html">Dashboard</a>
+    </nav>
+</header>
+
+<main style="padding:0;">
+    <div id="map" style="height: calc(100vh - 64px); width: 100%;"></div>
+</main>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="main.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

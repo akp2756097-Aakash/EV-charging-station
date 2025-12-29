@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EVC Ward - Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="main.js"></script>
+
+
+<script>
+    (function(){
+        emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+</script>
+
+</head>
+<body class="auth-bg">
+
+<div class="auth-card">
+    <h2 class="auth-title">Create EV Admin</h2>
+    <p class="auth-subtitle">Register a new account to manage stations.</p>
+
+    <div class="field">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+    </div>
+
+    <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Create a password">
+    </div>
+
+    <button class="btn btn-primary" style="width:100%;" onclick="registerUser()">Create Account</button>
+    <div id="regError" class="error-msg"></div>
+
+    <div class="auth-footer">
+        Already have an account?
+        <a href="login.html">Back to Login</a><br>
+        <a href="index.html">← Back to Home</a>
+    </div>
+</div>
+
+<script>
+async function registerUser() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const errorBox = document.getElementById("regError");
+
+    if (!name || !email || !password) {
+        errorBox.textContent = "Please fill all fields.";
+        errorBox.style.display = "block";
+        return;
+    }
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/users`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ name, email, password })
+        });
+
+        if (res.status === 200 || res.status === 201) {
+            errorBox.style.display = "none";
+            alert("Account created successfully. Please login.");
+            window.location.href = "login.html";
+        } else {
+            errorBox.textContent = "Failed to register. Maybe email already used?";
+            errorBox.style.display = "block";
+        }
+    } catch (e) {
+        errorBox.textContent = "Server error while registering.";
+        errorBox.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
